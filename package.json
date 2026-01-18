@@ -1,0 +1,63 @@
+{
+  "name": "deskly-agent",
+  "version": "1.0.0",
+  "description": "Deskly - Personal AI Assistant with system control",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "npm run build:renderer && electron .",
+    "dev": "vite",
+    "dev:electron": "electron .",
+    "build": "vite build && electron-builder",
+    "build:renderer": "vite build",
+    "build:electron": "electron-builder",
+    "dist": "npm run build"
+  },
+  "keywords": [
+    "ai",
+    "assistant",
+    "voice",
+    "electron",
+    "python"
+  ],
+  "author": "ARIA Team",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^25.0.0",
+    "electron-builder": "^24.0.0",
+    "@vitejs/plugin-react": "^4.0.0",
+    "vite": "^4.0.0"
+  },
+  "dependencies": {
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0"
+  },
+  "build": {
+    "appId": "com.aria.aiassistant",
+    "productName": "ARIA",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "dist/**/*",
+      "src/main/**/*",
+      "src/agent/**/*",
+      "src/tools/**/*",
+      "venv/**/*",
+      "config/**/*",
+      "assets/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
