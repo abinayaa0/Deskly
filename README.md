@@ -1,25 +1,42 @@
 # Deskly - Intelligent Desktop Agent
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![React](https://img.shields.io/badge/frontend-React%20%7C%20Electron-61DAFB)
-![Python](https://img.shields.io/badge/backend-Python%20%7C%20LangChain-3776AB)
-![AI](https://img.shields.io/badge/AI-Local%20LLM-orange)
+
 
 **Deskly** is a powerful, desktop-native AI assistant designed to bridge the gap between natural language and operating system control. Unlike standard chatbots, Deskly has **agentic capabilities**—it doesn't just talk; it *acts* on your local machine to file files, launch applications, and manage your digital workspace.
 
 ---
 
-## 🚀 Key Features
+## Key Features
+-  Gmail integration (read, search, reply via OAuth)
+-  File system navigation and recent file discovery
+-  System application control
+-  Agentic reasoning with tool orchestration
+-  Local-first execution (privacy focused)
 
-*   **💻 Native System Control**: capabilities to open applications, manage file systems, and execute safe commands directly on the host OS.
-*   **🧠 Local & Private Intelligence**: Powered by local LLMs (Ollama/Llama 3) for private, offline-capable reasoning.
-*   **🤖 Agentic Workflow**: Uses a **LangGraph** architecture (Planning → Action → Reflection) to break down complex user requests into executable steps.
-*   **🖥️ Hybrid Architecture**: Combines the reactive, modern UI of **React/Electron** with the powerful data science ecosystem of **Python**.
-*   **🔌 Extensible Tool Registry**: Modular tool system allowing easy addition of new capabilities (Email, Files, Browser, System).
+
+## Agentic Reason+Act (ReAct) Architecture
+
+Deskly is not a static chatbot; it is an agent that thinks and acts. It uses the **ReAct pattern** to iteratively solve problems:
+
+1.  **Thought**: The LLM analyzes the user request and determines the next logical step.
+2.  **Act**: The agent selects an appropriate tool from its registry (e.g., search files, read email).
+3.  **Observe**: Use the tool's output to verify success or gather new data.
+4.  **Reflect**: Decide if the goal is met or if further actions are required.
+
+Deskly's intelligence is grounded in a suite of powerful tools:
+
+| Tool | Capabilities |
+| :--- | :--- |
+| ** File System** | `list_files`, `read_file`, `recent_files` (Smart directory navigation) |
+| ** Email** | `read_emails`, `send_email`, `search_emails` (Gmail OAuth API) |
+| ** Browser** | `search_web`, `open_url` (Headless web interaction) |
+| ** System** | `open_application`, `get_system_info` (Process & App management) |
+| ** Weather** | `get_weather` (Real-time weather data using OpenWeatherMap API) |
+| ** Welcome** | `get_welcome`, `get_status` (Agent status) |
 
 ---
 
-## 🛠️ Technical Architecture
+## Technical Architecture
 
 Deskly adopts a robust **multi-process architecture** to ensure stability and separation of concerns.
 
@@ -31,18 +48,29 @@ graph TD
 
     subgraph Backend [Python Agent Process]
         Main -- stdin/stdout --> Agent[Core Agent]
-        Agent -- Tool Calls --> Tools[Tool Registry]
-        Tools -- OS Access --> System[File System / OS]
+        Agent -- ReAct Loop --> Tools[Tool Registry]
+        
+        subgraph ToolSuite [Available Tools]
+            Files[File Tool]
+            Email[Email Tool]
+            Browser[Browser Tool]
+            System[System Tool]
+            Weather[Weather Tool]
+            Welcome[Welcome Tool]
+        end
+        
+        Tools --> ToolSuite
+        ToolSuite -- Action Output --> Agent
     end
 
     subgraph Intelligence
         Agent -- Inference --> LLM[Local LLM / Ollama]
-        Agent -- RAG --> Memory[ChromaDB Vector Store]
+        Agent -- RAG --> Memory[ChromaDB / SQLite]
     end
 ```
 
 ### Technology Stack
-*   **Frontend**: React 18, Vite, Electron, CSS Modules (Glassmorphism UI).
+*   **Frontend**: React 18, Vite, Electron, CSS Modules.
 *   **AI Orchestration**: LangChain, LangGraph.
 *   **Model Inference**: Ollama (Llama 3.1), Python 3.10+.
 *   **Memory**: ChromaDB (Vector Search), SQLite (History).
@@ -50,7 +78,7 @@ graph TD
 
 ---
 
-## 📁 React Component Hierarchy
+##  React Component Hierarchy
 
 Deskly uses a streamlined Single Component Architecture for its React frontend, designed for low-latency updates and simple state management.
 
@@ -80,7 +108,7 @@ graph TD
 
 ---
 
-## �📦 Installation
+##  Installation
 
 ### Prerequisites
 *   Node.js (v16+)
@@ -122,17 +150,37 @@ graph TD
 
 ---
 
-## 💡 Usage
+##  Usage
 
-Once launched, ARIA runs as a desktop overlay. You can interact with it via the chat interface to perform tasks like:
+Once launched, Deskly runs as a desktop overlay. You can interact with it via the chat interface to perform tasks like:
 
-*   *"Find the most recent PDF in my downloads folder."*
-*   *"Open Spotify and VS Code."*
-*   *"Summarize the last email from my boss."*
-*   *"Organize my desktop by moving screenshots to the Pictures folder."*
 
 ---
 
-## 👨‍💻 Author
+## Example Interactions
 
-Built by **[Abinaya]** as a demonstration of modern Agentic AI engineering.
+| Reading Emails | Opening Applications |
+| :---: | :---: |
+| ![Reading emails](screenshots/read-emails.png) | ![Opening apps](screenshots/open-apps.png) |
+
+| Checking Weather | Browser Automation |
+| :---: | :---: |
+| ![Weather Check](screenshots/weather-info.png) | ![Maps Route](screenshots/browser-maps.png) |
+
+---
+
+## 📸 Example Interactions
+
+| Reading Emails | Opening Applications |
+| :---: | :---: |
+| ![Reading emails](screenshots/read-emails.png) | ![Opening apps](screenshots/open-apps.png) |
+
+| Checking Weather | Browser Automation |
+| :---: | :---: |
+| ![Weather Check](screenshots/weather-info.png) | ![Maps Route](screenshots/browser-maps.png) |
+
+---
+
+##  Author
+
+Built by **[Abinaya]** 
