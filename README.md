@@ -16,29 +16,28 @@
 
 ## Agentic Reason+Act (ReAct) Architecture
 
-Deskly is not a static chatbot; it is an agent that thinks and acts. It uses the **ReAct pattern** to iteratively solve problems:
+ It uses the **ReAct pattern** to iteratively solve problems:
 
-1.  **Thought**: The LLM analyzes the user request and determines the next logical step.
+1.  **Thought**: The LLM Llama 3.1 analyzes the user request and determines the next logical step.
 2.  **Act**: The agent selects an appropriate tool from its registry (e.g., search files, read email).
 3.  **Observe**: Use the tool's output to verify success or gather new data.
 4.  **Reflect**: Decide if the goal is met or if further actions are required.
 
-Deskly's intelligence is grounded in a suite of powerful tools:
-
+The tools used are:
 | Tool | Capabilities |
 | :--- | :--- |
-| ** File System** | `list_files`, `read_file`, `recent_files` (Smart directory navigation) |
-| ** Email** | `read_emails`, `send_email`, `search_emails` (Gmail OAuth API) |
-| ** Browser** | `search_web`, `open_url` (Headless web interaction) |
-| ** System** | `open_application`, `get_system_info` (Process & App management) |
-| ** Weather** | `get_weather` (Real-time weather data using OpenWeatherMap API) |
-| ** Welcome** | `get_welcome`, `get_status` (Agent status) |
+|  File System| `list_files`, `read_file`, `recent_files` (Smart directory navigation) |
+| Email | `read_emails`, `send_email`, `search_emails` (Gmail OAuth API) |
+|  Browser| `search_web`, `open_url` (Headless web interaction) |
+| System | `open_application`, `get_system_info` (Process & App management) |
+| Weather | `get_weather` (Real-time weather data using OpenWeatherMap API) |
+|  Welcome | `get_welcome`, `get_status` (Agent status) |
 
 ---
 
 ## Technical Architecture
 
-Deskly adopts a robust **multi-process architecture** to ensure stability and separation of concerns.
+Deskly implements  **multi-process architecture** as illustrated:
 
 ```mermaid
 graph TD
@@ -80,7 +79,7 @@ graph TD
 
 ##  React Component Hierarchy
 
-Deskly uses a streamlined Single Component Architecture for its React frontend, designed for low-latency updates and simple state management.
+Deskly implements a  Single Component Architecture for its React frontend for simple state management.
 
 
 ```mermaid
@@ -119,8 +118,8 @@ graph TD
 
 1.  **Clone the repository**
     ```bash
-    git clone https://github.com/yourusername/aria-assistant.git
-    cd aria-assistant
+    git clone https://github.com/abinayaa0/Deskly.git
+    cd Deskly
     ```
 
 2.  **Install Frontend Dependencies**
@@ -151,9 +150,7 @@ graph TD
 ---
 
 ##  Usage
-
-Once launched, Deskly runs as a desktop overlay. You can interact with it via the chat interface to perform tasks like:
-
+You can interact with it via the chat  to perform tasks like:
 
 ---
 
@@ -168,19 +165,6 @@ Once launched, Deskly runs as a desktop overlay. You can interact with it via th
 | ![Weather Check](screenshots/weather-info.png) | ![Maps Route](screenshots/browser-maps.png) |
 
 ---
-
-## 📸 Example Interactions
-
-| Reading Emails | Opening Applications |
-| :---: | :---: |
-| ![Reading emails](screenshots/read-emails.png) | ![Opening apps](screenshots/open-apps.png) |
-
-| Checking Weather | Browser Automation |
-| :---: | :---: |
-| ![Weather Check](screenshots/weather-info.png) | ![Maps Route](screenshots/browser-maps.png) |
-
----
-
 ##  Author
 
 Built by **[Abinaya]** 
